@@ -6,22 +6,23 @@ from sqladmin import Admin
 
 from app.admin.auth import AdminAuth
 from app.admin.views import (
-    UserAdmin,
-    UserActionAdmin,
+    BuildAdmin,
     HeroAdmin,
     HeroCounterAdmin,
     HeroSynergyAdmin,
     ItemAdmin,
-    BuildAdmin,
+    UserActionAdmin,
+    UserAdmin,
     UserHeroStatsAdmin,
 )
 from app.db.base import engine
+from config.settings import settings
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 
 
 def setup_admin(app: FastAPI) -> Admin:
-    authentication_backend = AdminAuth(secret_key="change-me-in-production")
+    authentication_backend = AdminAuth(secret_key=settings.admin_secret_key)
     admin = Admin(
         app,
         engine,

@@ -15,6 +15,7 @@ from app.api.routes import router
 from app.bot.bot import create_bot, create_dispatcher
 from app.db.base import Base, async_session, engine
 from app.services.cache import cache
+from config.settings import settings
 
 log = logging.getLogger(__name__)
 
@@ -64,5 +65,8 @@ def create_app() -> FastAPI:
     app.include_router(chat_router, prefix="/api")
     app.include_router(draft_router, prefix="/api")
     app.include_router(frames_router, prefix="/api")
-    setup_admin(app)
+    if settings.admin_username and settings.admin_password and settings.admin_secret_key:
+        setup_admin(app)
+    else:
+        log.warning("ADMIN_USERNAME, ADMIN_PASSWORD or ADMIN_SECRET_KEY is not set; the admin panel is off")
     return app

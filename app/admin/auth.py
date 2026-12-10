@@ -1,14 +1,21 @@
+import secrets
+
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
+
+from config.settings import settings
 
 
 class AdminAuth(AuthenticationBackend):
     async def login(self, request: Request) -> bool:
         form = await request.form()
-        username = form.get("username")
-        password = form.get("password")
+        username = str(form.get("username", ""))
+        password = str(form.get("password", ""))
 
-        if username == "admin" and password == "admin":
+        # Both compared every time, so the answer time does not tell which one was wrong.
+        user_ok = secrets.compare_digest(username.encode(), settings.admin_username.encode())
+        password_ok = secrets.compare_digest(password.encode(), settings.admin_password.encode())
+        if user_ok and password_ok:
             request.session.update({"token": "authenticated"})
             return True
         return False

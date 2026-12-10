@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     throttle_max_messages: int = 10
     throttle_window: float = 60.0
     openai_max_concurrent: int = 5
+    # The admin panel is mounted only when all three are set.
+    admin_username: str = ""
+    admin_password: str = ""
+    admin_secret_key: str = ""
 
     @property
     def database_url(self) -> str:
