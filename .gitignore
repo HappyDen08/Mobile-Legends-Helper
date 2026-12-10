@@ -1,0 +1,40 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+.ruff_cache/
+.pytest_cache/
+.DS_Store
+
+# Local Claude Code settings
+.claude/
+
+# Data: the Postgres bind mount, the model cache and datasets scraped from
+# third-party sites, which are not ours to republish.
+data/
+
+# Game art and anything cut from it: hero portraits and icons, item, spell
+# and lane icons, the embeddings built from them, the trained weights.
+assets/*
+!assets/hero_names_ru.json
+MAIN HERO IMAGE/
+models/
+models_backup_*/
+
+# Screenshots of real games: they show other players' nicknames.
+Draft_Example/
+Draft_Fresh/
+Game_Fresh/
+Stats_Fresh/
+debug_draft_recognition/
+debug*.jpg
+debug*.png
+training/
+training*.log
+labeling_state.json

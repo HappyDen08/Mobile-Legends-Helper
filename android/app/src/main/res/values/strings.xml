@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ML Помічник</string>
+
+    <string name="server_label">Адреса сервера</string>
+    <string name="server_hint">http://192.168.0.10:8000</string>
+    <string name="lanes_label">Бажані лінії (можна кілька або жодної)</string>
+    <string name="start">Старт</string>
+    <string name="status_registering">Реєстрація на сервері…</string>
+    <string name="status_overlay_denied">Без дозволу «Поверх інших застосунків» кнопку не показати.</string>
+    <string name="status_capture_denied">Без згоди на захоплення екрана кадр не зняти.</string>
+    <string name="status_running">Кнопка активна. Відкрийте гру й торкніться кнопки на потрібному екрані.</string>
+    <string name="notification_title">Помічник знімає кадр екрана на ваш дотик</string>
+
+    <string name="error_no_connection">Немає з’єднання із сервером. Перевірте адресу й Wi-Fi.</string>
+    <string name="error_unauthorized">Сервер не впізнав цей пристрій. Вимкніть і знову ввімкніть «Старт» у застосунку, щоб зареєструватися заново.</string>
+    <string name="error_blocked">Цей акаунт заблоковано.</string>
+    <string name="error_image">Сервер відхилив зображення.</string>
+    <string name="error_rate">Забагато запитів. Зачекайте хвилину.</string>
+    <string name="error_register_rate">Забагато реєстрацій з цієї адреси. Спробуйте за годину.</string>
+    <string name="error_server">Помилка сервера (код %d).</string>
+    <string name="error_answer">Сервер відповів незрозуміло.</string>
+    <string name="error_not_captured">Гра зараз не на екрані, тож кадр не знято. Поверніться в гру й торкніться ще раз.</string>
+    <string name="button_hidden">Кнопку сховано на 5 хвилин. Щоб повернути раніше, відкрийте застосунок.</string>
+    <string name="error_no_frame">Кадр ще не готовий. Торкніться ще раз.</string>
+
+    <string name="screen_unknown">Екран не розпізнано.</string>
+    <string name="scoreboard_no_advice">Табло розпізнано, але порадити нема чого: не знайдено ваш рядок або збірок героя.</string>
+    <string name="next_item">Далі: %s</string>
+    <string name="sell_item">Слоти заповнені: продай %1$s — %2$s</string>
+    <string name="nothing_to_buy">Купувати за планом більше нічого.</string>
+    <string name="full_build">Збірка: %s</string>
+    <string name="situational">Ситуативно:</string>
+    <string name="pick">Пік: %s</string>
+    <string name="your_lane">Ваша лінія за драфтом: %s</string>
+    <string name="alternatives">Альтернативи: %s</string>
+    <string name="result_victory">Матч збережено в історії: перемога.</string>
+    <string name="result_defeat">Матч збережено в історії: поразка.</string>
+    <string name="history">Історія матчів</string>
+    <string name="tab_games">Матчі</string>
+    <string name="tab_heroes">Герої</string>
+    <string name="games_empty">Матчів ще немає. Матч складається з драфту, табло й таблиці кінця, які прочитала кнопка «ML».</string>
+    <string name="games_total">Матчів: %d</string>
+    <string name="game_gold">%,d</string>
+    <string name="game_meta">%1$s · %2$s</string>
+    <string name="game_vs">проти</string>
+    <string name="game_with">разом</string>
+    <string name="game_bans">Бани</string>
+    <string name="game_team">Ваша команда</string>
+    <string name="game_enemies">Суперники</string>
+    <string name="game_buys">Ваші покупки</string>
+    <string name="game_not_found">Цього матчу немає на сервері.</string>
+    <string name="review_ask">Розбір від ШІ</string>
+    <string name="review_wait">Розбір займає до 30 секунд…</string>
+    <string name="review_rate">Розборів забагато: не більше 20 на годину.</string>
+    <string name="review_summary">Підсумок</string>
+    <string name="review_draft">Драфт</string>
+    <string name="review_build">Збірка</string>
+    <string name="review_play">Гра</string>
+    <string name="review_tips">Поради</string>
+    <string name="hero_games_total">%1$s · матчів: %2$d</string>
+    <string name="hero_record">ігор: %1$d · перемог: %2$d · поразок: %3$d</string>
+    <string name="hero_winrate">ігор: %1$d · перемог: %2$d · поразок: %3$d · %4$d%%</string>
+    <string name="victory">Перемога</string>
+    <string name="defeat">Поразка</string>
+    <string name="result_unread">Кінець не прочитано</string>
+    <string name="stats_saved">Збережено героїв: %d</string>
+
+    <string name="auto">Автоматично: порада на драфті, коли ваш пік, і на табло, щойно його відкрито</string>
+    <string name="my_stats">Моя статистика</string>
+    <!-- The game's current ranked season: change it when a new season starts (season 43 is due mid-December 2026). -->
+    <string name="current_season">Сезон 42</string>
+    <string name="all_seasons">Усі сезони</string>
+    <string name="stats_winrate">%1$.1f%%</string>
+    <string name="stats_games">  ·  ігор: %1$d</string>
+    <string name="stats_loading">Завантаження…</string>
+    <string name="stats_not_registered">Пристрій ще не зареєстровано. Увімкніть «Старт» на головному екрані.</string>
+    <string name="stats_empty">Сервер ще не має вашої статистики. Відкрийте в грі екран статистики героїв і торкніться кнопки «ML».</string>
+    <string name="stats_total">Героїв: %d. Щоб оновити, відкрийте в грі статистику героїв і торкніться «ML».</string>
+    <string name="stats_partial">Показано %1$d із %2$d героїв.</string>
+
+    <!-- The order of each list matches the fields in the code (STAT_SORTS, HERO_SORTS, GAME_SORTS). -->
+    <string-array name="sort_stats">
+        <item>Як у грі</item>
+        <item>Ігор у сезоні</item>
+        <item>Ігор усього</item>
+        <item>% перемог у сезоні</item>
+        <item>% перемог усього</item>
+        <item>Назва</item>
+    </string-array>
+    <string-array name="sort_heroes">
+        <item>Ігор</item>
+        <item>Перемог</item>
+        <item>% перемог</item>
+        <item>Назва</item>
+    </string-array>
+    <string-array name="sort_games">
+        <item>Дата</item>
+        <item>Вбивства</item>
+        <item>Смерті</item>
+        <item>Допомоги</item>
+        <item>Золото</item>
+    </string-array>
+</resources>
