@@ -1,15 +1,17 @@
 from aiogram import Bot
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect, Depends
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.admin.auth import admin_only
 from app.api.ws_manager import manager
 from app.db.base import get_session
 from app.db.models.chat_message import ChatMessage
 from app.db.models.user import User
 
-router = APIRouter()
+# Telegram conversations: for the admin panel only.
+router = APIRouter(dependencies=[Depends(admin_only)])
 
 _bot_instance: Bot | None = None
 

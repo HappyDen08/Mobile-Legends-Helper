@@ -1,7 +1,8 @@
 import secrets
 
+from fastapi import HTTPException
 from sqladmin.authentication import AuthenticationBackend
-from starlette.requests import Request
+from starlette.requests import HTTPConnection, Request
 
 from app.config.settings import settings
 
@@ -27,3 +28,10 @@ class AdminAuth(AuthenticationBackend):
     async def authenticate(self, request: Request) -> bool:
         token = request.session.get("token")
         return token == "authenticated"
+
+
+def admin_only(connection: HTTPConnection) -> None:
+    """For routes outside the panel: they read the panel's session cookie,
+    which create_app makes readable on the whole app."""
+    if connection.session.get("token") != "authenticated":
+        raise HTTPException(401, "admin login required")

@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from aiogram import Bot, Dispatcher
 from aiogram.exceptions import TelegramNetworkError
 from fastapi import FastAPI
+from starlette.middleware.sessions import SessionMiddleware
 
 from app.admin.setup import setup_admin
 from app.api.chat import router as chat_router
@@ -62,10 +63,11 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     app = FastAPI(title="Mobile Legends Bot", lifespan=lifespan)
     app.include_router(router, prefix="/api")
-    app.include_router(chat_router, prefix="/api")
     app.include_router(draft_router, prefix="/api")
     app.include_router(frames_router, prefix="/api")
     if settings.admin_username and settings.admin_password and settings.admin_secret_key:
+        app.add_middleware(SessionMiddleware, secret_key=settings.admin_secret_key)
+        app.include_router(chat_router, prefix="/api")
         setup_admin(app)
     else:
         log.warning("ADMIN_USERNAME, ADMIN_PASSWORD or ADMIN_SECRET_KEY is not set; the admin panel is off")
