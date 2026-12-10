@@ -4,7 +4,7 @@ import io
 
 from openai import AsyncOpenAI
 
-from config import settings
+from app.config import settings
 
 # Target resolution for vision requests.
 # MLBB screenshots are typically 1280×720 or 1920×1080.

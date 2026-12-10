@@ -28,28 +28,28 @@ db-shell:
 	docker compose exec db psql -U $${POSTGRES_USER} -d $${POSTGRES_DB}
 
 seed:
-	docker compose exec bot python -m seeds.seed
+	docker compose exec bot python -m app.seeds.seed
 
 seed-meta:
-	docker compose exec bot python -m seeds.seed_meta
+	docker compose exec bot python -m app.seeds.seed_meta
 
 seed-meta-pro:
-	docker compose exec bot python -m seeds.seed_meta_pro
+	docker compose exec bot python -m app.seeds.seed_meta_pro
 
 seed-counters-official:
-	docker compose exec bot python -m seeds.seed_counters_official
+	docker compose exec bot python -m app.seeds.seed_counters_official
 
 seed-meta-tournaments:
-	docker compose exec bot python -m seeds.seed_meta_tournaments
+	docker compose exec bot python -m app.seeds.seed_meta_tournaments
 
 seed-builds-official:
-	docker compose exec bot python -m seeds.seed_builds_official
+	docker compose exec bot python -m app.seeds.seed_builds_official
 
 seed-matches:
-	docker compose exec bot python -m seeds.seed_matches
+	docker compose exec bot python -m app.seeds.seed_matches
 
 seed-items:
-	docker compose exec bot python -m seeds.seed_items_and_builds
+	docker compose exec bot python -m app.seeds.seed_items_and_builds
 
 compute-matrices:
 	docker compose exec bot python -m app.services.analytics.compute_all

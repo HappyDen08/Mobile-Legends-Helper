@@ -3,7 +3,7 @@ Load items, battle spells, emblem talents and hero builds from Moonton's
 public data service into the items, spells, talents and builds tables.
 
 Usage:
-    python -m seeds.seed_builds_official
+    python -m app.seeds.seed_builds_official
 
 Replaces the tables with a fresh snapshot, so it can be re-run after a
 patch. Items: every current one with its stats, passive text and tags for
@@ -26,8 +26,8 @@ from app.db.models.hero_meta import HeroMeta
 from app.db.models.item import Item
 from app.db.models.spell import Spell
 from app.db.models.talent import Talent
-from seeds.seed_counters_official import BIGRANK, RANK_LABEL, STATS_SOURCE, fetch
-from seeds.seed_items_and_builds import ITEM_TAGS
+from app.seeds.seed_counters_official import BIGRANK, RANK_LABEL, STATS_SOURCE, fetch
+from app.seeds.seed_items_and_builds import ITEM_TAGS
 
 ITEMS_SOURCE = "2713644/2713995"
 BUILDS_SOURCE = "2713644/2776688"

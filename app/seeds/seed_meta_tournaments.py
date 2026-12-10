@@ -2,7 +2,7 @@
 Build hero_meta from tournament play, newer tournaments counting for more.
 
 Usage:
-    python -m seeds.seed_meta_tournaments
+    python -m app.seeds.seed_meta_tournaments
 
 Every tournament is one file in data/pro_scene/tournaments/ with picks, bans
 and wins per hero. The three official league sites below publish such a
@@ -27,7 +27,7 @@ from app.db.base import async_session, engine
 from app.db.models.hero import Hero
 from app.db.models.hero_meta import HeroMeta
 
-STORE = Path(__file__).parent.parent / "data" / "pro_scene" / "tournaments"
+STORE = Path(__file__).parents[2] / "data" / "pro_scene" / "tournaments"
 LEAGUES = {
     "MPL Indonesia": "https://id-mpl.com/statistics",
     "MPL Philippines": "https://ph-mpl.com/data",

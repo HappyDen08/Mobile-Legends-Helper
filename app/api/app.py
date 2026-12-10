@@ -13,9 +13,9 @@ from app.api.draft import router as draft_router
 from app.api.frames import router as frames_router
 from app.api.routes import router
 from app.bot.bot import create_bot, create_dispatcher
+from app.config.settings import settings
 from app.db.base import Base, async_session, engine
 from app.services.cache import cache
-from config.settings import settings
 
 log = logging.getLogger(__name__)
 

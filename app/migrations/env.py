@@ -5,7 +5,7 @@ from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from config import settings
+from app.config import settings
 from app.db.base import Base
 from app.db.models import *  # noqa: F401, F403 — ensure all models are imported
 

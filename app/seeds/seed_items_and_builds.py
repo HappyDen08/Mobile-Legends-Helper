@@ -6,7 +6,7 @@ Builds: 6-item standard build per hero. First item is boots (situational slot),
         items 2-4 are core, items 5-6 are situational by role.
 
 Usage:
-    python -m seeds.seed_items_and_builds
+    python -m app.seeds.seed_items_and_builds
 
 Idempotent.
 """
@@ -22,7 +22,7 @@ from app.db.models.hero import Hero
 from app.db.models.item import Item
 from app.db.models.build import Build
 
-DATA_DIR = Path(__file__).parent.parent / "data" / "raw"
+DATA_DIR = Path(__file__).parents[2] / "data" / "raw"
 ITEMS_FILE = DATA_DIR / "mlbb_io_items_details.json"
 BUILDS_FILE = DATA_DIR / "mlbb_gg_hero_builds.json"
 

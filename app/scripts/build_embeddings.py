@@ -6,7 +6,7 @@ Also generates augmented versions (dark border overlay) to better match
 in-game ban bar icons.
 
 Usage:
-    python3.12 scripts/build_embeddings.py
+    python -m app.scripts.build_embeddings
 """
 import sys
 from pathlib import Path
@@ -15,7 +15,7 @@ import torch
 import open_clip
 from PIL import Image, ImageDraw, ImageFilter
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[2]
 ICONS_DIR = ROOT / "assets" / "heroes_icons"
 IMAGES_DIR = ROOT / "assets" / "heroes_images"
 OUT_PATH = ROOT / "assets" / "hero_embeddings.npz"

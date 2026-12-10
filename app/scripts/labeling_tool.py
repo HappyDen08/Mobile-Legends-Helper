@@ -32,7 +32,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 from app.services.cv import anchors as anc
 from app.services.cv.effnet_matcher import effnet_matcher
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parents[2]
 SRC = ROOT / "Draft_Example"
 TRAIN = ROOT / "training" / "draft_slots"
 STATE_PATH = ROOT / "labeling_state.json"

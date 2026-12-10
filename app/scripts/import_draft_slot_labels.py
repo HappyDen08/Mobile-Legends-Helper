@@ -2,7 +2,7 @@
 Import labeled draft slot crops into the training dataset.
 
 Usage:
-    python3 scripts/import_draft_slot_labels.py \
+    python -m app.scripts.import_draft_slot_labels \
       training/draft_slots_unlabeled/new_draft_example \
       ally_1=Julian ally_2=Vexana enemy_1=Nana enemy_2=Clint
 
@@ -14,10 +14,10 @@ import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from train_classifier import CANONICAL_ALIASES  # noqa: E402
+from app.scripts.train_classifier import CANONICAL_ALIASES  # noqa: E402
 
 OUT_ROOT = ROOT / "training" / "draft_slots"
 SKIP_LABELS = {"", "?", "skip", "empty", "none", "null"}
@@ -32,7 +32,7 @@ LABEL_ALIASES = {
 
 def main() -> int:
     if len(sys.argv) < 3:
-        print("Usage: python3 scripts/import_draft_slot_labels.py <export-dir> slot=Hero ...")
+        print("Usage: python -m app.scripts.import_draft_slot_labels <export-dir> slot=Hero ...")
         return 2
 
     export_dir = Path(sys.argv[1])

@@ -29,7 +29,7 @@ Output: ``assets/hero_embeddings_multi.npz`` containing
     hero_index:   (M,) int array mapping each embedding row -> hero index
 
 Run with:
-    python scripts/build_multi_embeddings.py
+    python -m app.scripts.build_multi_embeddings
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ import open_clip
 import torch
 from PIL import Image, ImageDraw, ImageEnhance, ImageOps
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 HEROES_DIR = ROOT / "assets" / "heroes_images"

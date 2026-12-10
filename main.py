@@ -1,7 +1,7 @@
 import uvicorn
 
 from app.api.app import create_app
-from config import settings
+from app.config import settings
 
 app = create_app()
 

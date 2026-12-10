@@ -2,7 +2,7 @@
 Seed hero meta statistics from mlbb_io_hero_statistics JSON.
 
 Usage:
-    python -m seeds.seed_meta
+    python -m app.seeds.seed_meta
 
 Idempotent: updates existing records, creates new ones.
 """
@@ -18,7 +18,7 @@ from app.db.base import engine, async_session, Base
 from app.db.models.hero import Hero
 from app.db.models.hero_meta import HeroMeta
 
-META_FILE = Path(__file__).parent.parent / "data" / "raw" / "mlbb_io_hero_statistics_mythical_glory_30d.json"
+META_FILE = Path(__file__).parents[2] / "data" / "raw" / "mlbb_io_hero_statistics_mythical_glory_30d.json"
 
 
 def compute_meta_scores(entries: list[dict]) -> list[dict]:

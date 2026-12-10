@@ -199,7 +199,7 @@ def merge_skills(hero: dict, ability_data: list[dict[str, object]]) -> None:
 
 
 def main() -> None:
-    path = Path(__file__).parent.parent.parent / "data" / "raw" / "heroes.json"
+    path = Path(__file__).parents[3] / "data" / "raw" / "heroes.json"
     heroes = json.loads(path.read_text(encoding="utf-8"))
     total = len(heroes)
     for idx, hero in enumerate(heroes, start=1):

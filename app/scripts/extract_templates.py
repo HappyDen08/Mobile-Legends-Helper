@@ -2,7 +2,7 @@
 Extract hero icon templates from real game screenshots.
 
 Usage:
-    python scripts/extract_templates.py stats screenshot.jpg "Zhuxin,Miya,Layla,Alucard,Freya,Kagura,Natan"
+    python -m app.scripts.extract_templates stats screenshot.jpg "Zhuxin,Miya,Layla,Alucard,Freya,Kagura,Natan"
 
 Provide the heroes IN ORDER as they appear in the Favorite Heroes table (top to bottom).
 The script crops each row's icon and saves it to assets/heroes_images/<Name>/icon.png
@@ -17,7 +17,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[2]
 sys.path.insert(0, str(ROOT))
 
 TARGET_W, TARGET_H = 1280, 720
@@ -99,7 +99,7 @@ def extract_templates(image_path: str, hero_names: list[str]):
 
 if __name__ == "__main__":
     if len(sys.argv) < 3:
-        print("Usage: python scripts/extract_templates.py <screenshot.jpg> <Hero1,Hero2,...>")
+        print("Usage: python -m app.scripts.extract_templates <screenshot.jpg> <Hero1,Hero2,...>")
         sys.exit(1)
 
     path = sys.argv[1]

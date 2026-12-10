@@ -17,7 +17,7 @@ hero_icons_output/
 hero_portraits_output/
 MAIN HERO IMAGE/
 training*.log
-# Training crops and old models: train_classifier.py runs on the host and
+# Training crops and old models: app/scripts/train_classifier.py runs on the host and
 # the server needs neither; together they were 1.4 GB of every image.
 training/
 models_backup_*/

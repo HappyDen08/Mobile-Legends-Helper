@@ -8,8 +8,8 @@ from app.bot.middlewares.ban import BanMiddleware
 from app.bot.middlewares.db import DbSessionMiddleware
 from app.bot.middlewares.logging import ActionLoggingMiddleware
 from app.bot.middlewares.throttle import ThrottleMiddleware
+from app.config import settings
 from app.db.base import async_session
-from config import settings
 
 
 def create_bot() -> Bot:

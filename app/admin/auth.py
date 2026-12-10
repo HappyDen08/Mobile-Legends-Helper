@@ -3,7 +3,7 @@ import secrets
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
 
-from config.settings import settings
+from app.config.settings import settings
 
 
 class AdminAuth(AuthenticationBackend):

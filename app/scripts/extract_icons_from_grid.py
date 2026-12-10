@@ -2,7 +2,7 @@
 Extract hero icons from hero selection grid screenshots (draft phase).
 
 Usage:
-    python scripts/extract_icons_from_grid.py
+    python -m app.scripts.extract_icons_from_grid
 
 Reads all images from assets/examples/Test_icons/,
 detects the hero grid, reads hero names via OCR,
@@ -17,7 +17,7 @@ import numpy as np
 from PIL import Image
 import easyocr
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[2]
 ICONS_DIR = ROOT / "assets" / "examples" / "Test_icons"
 OUT_DIR = ROOT / "assets" / "heroes_images"
 ICON_SIZE = (128, 128)

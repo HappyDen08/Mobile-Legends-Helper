@@ -1,7 +1,7 @@
 """
 Tell a small on-screen icon — a hero avatar, an item, a battle spell — by
 comparing it with the game's own icons in assets/ (downloaded by
-scripts/download_game_icons.py).
+app/scripts/download_game_icons.py).
 
 The icons are fixed drawings, so a direct comparison is enough and, unlike
 a trained classifier, covers every hero and item the moment its file is
@@ -29,7 +29,7 @@ def load_icons(folder: Path) -> dict[str, np.ndarray]:
         bgr = (rgba[..., :3] * alpha + 40 * (1 - alpha)).astype(np.uint8)
         icons[path.stem] = cv2.resize(bgr, (_SIDE, _SIDE), interpolation=cv2.INTER_AREA)
     if not icons:
-        raise FileNotFoundError(f"no icons in {folder}; run scripts/download_game_icons.py")
+        raise FileNotFoundError(f"no icons in {folder}; run python -m app.scripts.download_game_icons")
     return icons
 
 

@@ -3,7 +3,7 @@ Download current default-skin hero art from the official MLBB site API
 into assets/heroes_images/<Name>/{icon,full_photo,head_big}.png.
 
 Usage:
-    python3 scripts/download_hero_art.py
+    python -m app.scripts.download_hero_art
 """
 
 import json
@@ -11,7 +11,7 @@ import urllib.request
 from pathlib import Path
 
 API_URL = "https://api.gms.moontontech.com/api/gms/source/2669606/2756564"
-OUT_DIR = Path(__file__).resolve().parent.parent / "assets" / "heroes_images"
+OUT_DIR = Path(__file__).resolve().parents[2] / "assets" / "heroes_images"
 HEADERS = {"Content-Type": "application/json", "x-lang": "en", "User-Agent": "Mozilla/5.0"}
 
 

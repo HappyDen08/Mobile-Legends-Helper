@@ -8,7 +8,7 @@ data service, into assets/:
     hero_names_ru.json        hero names as the Russian game prints them (scoreboard)
 
 Usage:
-    python3 scripts/download_game_icons.py
+    python -m app.scripts.download_game_icons
 
 The avatars are a different drawing from the draft portraits (Cyclops is
 blue here and purple there), so the draft classifiers do not cover them.
@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://api.gms.moontontech.com/api/gms/source/"
-ASSETS = Path(__file__).resolve().parent.parent / "assets"
+ASSETS = Path(__file__).resolve().parents[2] / "assets"
 HEADERS = {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", "x-lang": "en"}
 HOST = "https://akmweb.youngjoygame.com/"
 

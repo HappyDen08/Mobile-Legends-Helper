@@ -192,7 +192,7 @@ def build_props_map_from_wikitext(hero_name: str) -> dict[str, dict[str, str]]:
 
 
 def main() -> None:
-    path = Path(__file__).parent.parent.parent / "data" / "raw" / "heroes.json"
+    path = Path(__file__).parents[3] / "data" / "raw" / "heroes.json"
     heroes = json.loads(path.read_text(encoding="utf-8"))
 
     for idx, hero in enumerate(heroes, start=1):

@@ -7,7 +7,7 @@ Columns used:
     t2_picks, t2_bans, t2_result, game_time_sec, tournament_stage
 
 Usage:
-    python -m seeds.seed_matches
+    python -m app.seeds.seed_matches
 
 Idempotent: skips already-seeded matches (matched by tournament_code + game_no + t1_name).
 """
@@ -24,7 +24,7 @@ from app.db.models.hero import Hero
 from app.db.models.match import Match
 from app.db.models.match_hero import MatchHero
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[2]
 CSV_FILE = ROOT / "data" / "pro_scene" / "consolidated_game_data.csv"
 
 

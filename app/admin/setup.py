@@ -15,8 +15,8 @@ from app.admin.views import (
     UserAdmin,
     UserHeroStatsAdmin,
 )
+from app.config.settings import settings
 from app.db.base import engine
-from config.settings import settings
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 

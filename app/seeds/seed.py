@@ -2,7 +2,7 @@
 Seed script — loads heroes and items from JSON into the database.
 
 Usage:
-    python -m seeds.seed
+    python -m app.seeds.seed
 
 Idempotent: skips records that already exist (matched by name).
 """
@@ -17,7 +17,7 @@ from app.db.base import engine, async_session, Base
 from app.db.models.hero import Hero
 from app.db.models.item import Item
 
-DATA_DIR = Path(__file__).parent.parent / "data" / "raw"
+DATA_DIR = Path(__file__).parents[2] / "data" / "raw"
 
 
 async def seed_heroes(session):

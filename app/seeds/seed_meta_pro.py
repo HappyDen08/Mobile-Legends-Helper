@@ -5,7 +5,7 @@ Source: test_parse_match/data/2025_2026_hero_bpw_table.csv
 Fields used: hero_name, full_ban_rate, full_pick_rate, full_win_rate
 
 Usage:
-    python -m seeds.seed_meta_pro
+    python -m app.seeds.seed_meta_pro
 
 Idempotent: updates existing records, creates new ones.
 """
@@ -20,7 +20,7 @@ from app.db.base import engine, async_session, Base
 from app.db.models.hero import Hero
 from app.db.models.hero_meta import HeroMeta
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[2]
 CSV_FILE = ROOT / "data" / "pro_scene" / "2025_2026_hero_bpw_table.csv"
 RANK_TIER = "Pro Scene 2025/2026"
 

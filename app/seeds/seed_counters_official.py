@@ -3,12 +3,12 @@ Load hero matchups and pairings from Moonton's public stats service (the
 one behind mobilelegends.com/rank) into hero_counters and hero_synergies.
 
 Usage:
-    python -m seeds.seed_counters_official
+    python -m app.seeds.seed_counters_official
 
 Replaces both tables with a fresh snapshot, so it can be re-run at any time.
 Heroes the service knows and the heroes table does not are added first.
 The hero ratings of that service are deliberately not used: see
-seeds/seed_meta_tournaments.py.
+app/seeds/seed_meta_tournaments.py.
 """
 
 import asyncio

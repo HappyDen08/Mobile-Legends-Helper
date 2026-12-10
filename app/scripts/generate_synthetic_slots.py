@@ -10,12 +10,12 @@ Each hero produces:
     * N_BAN ban-style crops (small square, sometimes desaturated/red-tinted)
 
 The synthesis mirrors the augmentation logic in
-``scripts/build_multi_embeddings.py`` so the CLIP bank and the portrait
+``app/scripts/build_multi_embeddings.py`` so the CLIP bank and the portrait
 classifier see consistent visual distributions.
 
 Usage:
-    python scripts/generate_synthetic_slots.py [--out training/draft_slots]
-    python scripts/generate_synthetic_slots.py --ally 30 --enemy 30 --ban 15
+    python -m app.scripts.generate_synthetic_slots [--out training/draft_slots]
+    python -m app.scripts.generate_synthetic_slots --ally 30 --enemy 30 --ban 15
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageOps
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 import numpy as np
